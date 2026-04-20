@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indoor vs Outdoor Comparison</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Indoor vs Outdoor Comparison</h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/analytics.html">Insights</a>
+      <a href="/primary.html">Primary Sensors</a>
+      <a href="/secondary.html">Secondary Weather</a>
+      <a href="/comparison.html">Comparison</a>
+      <a href="/api-docs.html">REST API Guide</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="controls">
+      <label for="hours">Hours:</label>
+      <input id="hours" type="number" min="1" max="720" value="48">
+      <button id="refreshBtn">Refresh</button>
+    </div>
+    <div id="tempCompareChart" class="chart"></div>
+    <div id="humidityCompareChart" class="chart"></div>
+  </main>
+
+  <script src="/scripts/comparison.js"></script>
+</body>
+</html>
