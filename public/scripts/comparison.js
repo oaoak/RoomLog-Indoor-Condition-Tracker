@@ -14,10 +14,10 @@ async function loadComparison() {
   if (gapContainer && insights) {
     const gap = insights.comparison;
     const gapCards = [
-      { icon: '🌡️', label: 'Indoor Avg Temp', value: fmt(gap.avgIndoorTempC), unit: '°C', cls: 'card-cyan' },
-      { icon: '🌡️', label: 'Outdoor Avg Temp', value: gap.avgOutdoorTempC !== null ? fmt(gap.avgOutdoorTempC) : '—', unit: '°C', cls: 'card-blue' },
-      { icon: '🔄', label: 'Temp Gap', value: gap.avgTempGapC !== null ? fmt(gap.avgTempGapC) : '—', unit: '°C', cls: gap.avgTempGapC > 2 ? 'card-amber' : 'card-green' },
-      { icon: '🔄', label: 'Humidity Gap', value: gap.avgHumidityGap !== null ? fmt(gap.avgHumidityGap) : '—', unit: '%', cls: gap.avgHumidityGap > 10 ? 'card-amber' : 'card-green' }
+      { icon: '<i data-lucide="home"></i>', label: 'Indoor Avg Temp', value: fmt(gap.avgIndoorTempC), unit: '°C', cls: 'card-cyan' },
+      { icon: '<i data-lucide="cloud-sun"></i>', label: 'Outdoor Avg Temp', value: gap.avgOutdoorTempC !== null ? fmt(gap.avgOutdoorTempC) : '—', unit: '°C', cls: 'card-blue' },
+      { icon: '<i data-lucide="refresh-cw"></i>', label: 'Temp Gap', value: gap.avgTempGapC !== null ? fmt(gap.avgTempGapC) : '—', unit: '°C', cls: gap.avgTempGapC > 2 ? 'card-amber' : 'card-green' },
+      { icon: '<i data-lucide="refresh-cw"></i>', label: 'Humidity Gap', value: gap.avgHumidityGap !== null ? fmt(gap.avgHumidityGap) : '—', unit: '%', cls: gap.avgHumidityGap > 10 ? 'card-amber' : 'card-green' }
     ];
     gapContainer.innerHTML = gapCards.map(c => `
       <div class="card ${c.cls}">
@@ -26,6 +26,7 @@ async function loadComparison() {
         <div class="card-value">${c.value}<span class="card-unit">${c.unit}</span></div>
       </div>
     `).join('');
+    if (window.lucide) lucide.createIcons();
   }
 
   // Charts

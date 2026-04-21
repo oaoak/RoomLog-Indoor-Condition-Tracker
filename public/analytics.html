@@ -16,18 +16,18 @@
 
   <aside class="sidebar">
     <div class="sidebar-brand">
-      <div class="brand-icon">🏠</div>
+      <div class="brand-icon"><i data-lucide="home"></i></div>
       <div>
         <h2>RoomLog</h2><span>Condition Tracker</span>
       </div>
     </div>
     <nav class="sidebar-nav">
-      <a href="/"><span class="nav-icon">📊</span> Dashboard</a>
-      <a href="/analytics.html"><span class="nav-icon">🔍</span> Insights</a>
-      <a href="/primary.html"><span class="nav-icon">🌡️</span> Indoor Sensors</a>
-      <a href="/secondary.html"><span class="nav-icon">🌤️</span> Outdoor Weather</a>
-      <a href="/comparison.html"><span class="nav-icon">⚖️</span> Comparison</a>
-      <a href="/api-docs.html"><span class="nav-icon">📡</span> API Reference</a>
+      <a href="/"><span class="nav-icon"><i data-lucide="layout-dashboard"></i></span> Dashboard</a>
+      <a href="/analytics.html"><span class="nav-icon"><i data-lucide="search"></i></span> Insights</a>
+      <a href="/primary.html"><span class="nav-icon"><i data-lucide="thermometer"></i></span> Indoor Sensors</a>
+      <a href="/secondary.html"><span class="nav-icon"><i data-lucide="cloud-sun"></i></span> Outdoor Weather</a>
+      <a href="/comparison.html"><span class="nav-icon"><i data-lucide="scale"></i></span> Comparison</a>
+      <a href="/api-docs.html"><span class="nav-icon"><i data-lucide="radio"></i></span> API Reference</a>
     </nav>
     <div class="sidebar-footer">RoomLog v1.0 &middot; IoT Project</div>
   </aside>
@@ -61,6 +61,8 @@
 
   <script src="/scripts/shared.js"></script>
   <script src="/scripts/analytics.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>lucide.createIcons();</script>
 </body>
 
 </html>

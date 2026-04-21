@@ -2,10 +2,10 @@
 
 function renderStats(metrics) {
   const entries = [
-    { icon: '🌡️', label: 'Avg Outdoor Temp', value: fmt(metrics.avgOutdoorTempC), unit: '°C', cls: 'card-cyan' },
-    { icon: '💧', label: 'Avg Outdoor Humidity', value: fmt(metrics.avgOutdoorHumidity), unit: '%', cls: 'card-blue' },
-    { icon: '🔺', label: 'Max Outdoor Temp', value: fmt(metrics.maxOutdoorTempC), unit: '°C', cls: 'card-rose' },
-    { icon: '🔻', label: 'Min Outdoor Temp', value: fmt(metrics.minOutdoorTempC), unit: '°C', cls: 'card-green' }
+    { icon: '<i data-lucide="thermometer"></i>', label: 'Avg Outdoor Temp', value: fmt(metrics.avgOutdoorTempC), unit: '°C', cls: 'card-cyan' },
+    { icon: '<i data-lucide="droplet"></i>', label: 'Avg Outdoor Humidity', value: fmt(metrics.avgOutdoorHumidity), unit: '%', cls: 'card-blue' },
+    { icon: '<i data-lucide="arrow-up"></i>', label: 'Max Outdoor Temp', value: fmt(metrics.maxOutdoorTempC), unit: '°C', cls: 'card-rose' },
+    { icon: '<i data-lucide="arrow-down"></i>', label: 'Min Outdoor Temp', value: fmt(metrics.minOutdoorTempC), unit: '°C', cls: 'card-green' }
   ];
 
   document.getElementById('secondaryStats').innerHTML = entries.map(e => `
@@ -15,6 +15,7 @@ function renderStats(metrics) {
       <div class="card-value">${e.value}<span class="card-unit">${e.unit}</span></div>
     </div>
   `).join('');
+  if (window.lucide) lucide.createIcons();
 }
 
 function buildChart(rows) {

@@ -1,5 +1,5 @@
 const express = require("express");
-const { pool } = require("../db");
+const { db } = require("../db");
 const {
   summarizePrimary,
   summarizeSecondary,
@@ -14,22 +14,8 @@ const {
 
 const router = express.Router();
 
-const DEFAULT_DB = process.env.MYSQL_DATABASE || "b6410545428";
-const PRIMARY_DB = process.env.PRIMARY_DB || DEFAULT_DB;
-const SECONDARY_DB = process.env.SECONDARY_DB || DEFAULT_DB;
 const PRIMARY_TABLE = process.env.PRIMARY_TABLE || "primary_sensor_data";
 const SECONDARY_TABLE = process.env.SECONDARY_TABLE || "secondary_weather_data";
-
-function quoteIdentifier(value) {
-  return `\`${String(value).replace(/`/g, "``")}\``;
-}
-
-function qualifiedTable(database, table) {
-  return `${quoteIdentifier(database)}.${quoteIdentifier(table)}`;
-}
-
-const PRIMARY_SOURCE = qualifiedTable(PRIMARY_DB, PRIMARY_TABLE);
-const SECONDARY_SOURCE = qualifiedTable(SECONDARY_DB, SECONDARY_TABLE);
 
 function limitValue(raw) {
   const parsed = Number(raw || 100);
@@ -43,78 +29,76 @@ function hoursValue(raw) {
   return Math.min(Math.max(Math.floor(parsed), 1), 720);
 }
 
-async function loadPrimaryRowsWithFallback(hours) {
-  const [rows] = await pool.query(
+function loadPrimaryRowsWithFallback(hours) {
+  const rows = db.prepare(
     `SELECT timestamp, pm25, pm10, light_lux, noise_level, temp_c, humidity_perc
-     FROM ${PRIMARY_SOURCE}
-     WHERE timestamp >= NOW() - INTERVAL ? HOUR
-     ORDER BY timestamp ASC`,
-    [hours]
-  );
+     FROM ${PRIMARY_TABLE}
+     WHERE timestamp >= datetime((SELECT MAX(timestamp) FROM ${PRIMARY_TABLE}), '-' || ? || ' hours')
+     ORDER BY timestamp ASC`
+  ).all(hours);
+
   if (rows.length) {
     return { rows, usedFallback: false };
   }
 
-  const [fallbackRows] = await pool.query(
+  const fallbackRows = db.prepare(
     `SELECT timestamp, pm25, pm10, light_lux, noise_level, temp_c, humidity_perc
-     FROM ${PRIMARY_SOURCE}
+     FROM ${PRIMARY_TABLE}
      ORDER BY timestamp DESC
      LIMIT 500`
-  );
+  ).all();
+
   return { rows: fallbackRows.reverse(), usedFallback: true };
 }
 
-router.get("/health", async (req, res) => {
+router.get("/health", (req, res) => {
   try {
-    const [rows] = await pool.query("SELECT 1 AS ok");
-    res.json({ status: "ok", db: rows[0]?.ok === 1 ? "connected" : "unknown" });
+    const row = db.prepare("SELECT 1 AS ok").get();
+    res.json({ status: "ok", db: row?.ok === 1 ? "connected" : "unknown" });
   } catch (error) {
     res.status(500).json({ status: "error", message: error.message });
   }
 });
 
-router.get("/primary/latest", async (req, res) => {
+router.get("/primary/latest", (req, res) => {
   try {
     const limit = limitValue(req.query.limit);
-    const [rows] = await pool.query(
+    const rows = db.prepare(
       `SELECT id, timestamp, pm25, pm10, light_lux, noise_level, temp_c, humidity_perc
-       FROM ${PRIMARY_SOURCE}
+       FROM ${PRIMARY_TABLE}
        ORDER BY timestamp DESC
-       LIMIT ?`,
-      [limit]
-    );
+       LIMIT ?`
+    ).all(limit);
     res.json(rows);
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
 });
 
-router.get("/secondary/latest", async (req, res) => {
+router.get("/secondary/latest", (req, res) => {
   try {
     const limit = limitValue(req.query.limit);
-    const [rows] = await pool.query(
+    const rows = db.prepare(
       `SELECT id, timestamp, outdoor_temp_c, outdoor_humidity, sunrise_timestamp, sunset_timestamp
-       FROM ${SECONDARY_SOURCE}
+       FROM ${SECONDARY_TABLE}
        ORDER BY timestamp DESC
-       LIMIT ?`,
-      [limit]
-    );
+       LIMIT ?`
+    ).all(limit);
     res.json(rows);
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
 });
 
-router.get("/primary/summary", async (req, res) => {
+router.get("/primary/summary", (req, res) => {
   try {
     const hours = hoursValue(req.query.hours);
-    const [rows] = await pool.query(
+    const rows = db.prepare(
       `SELECT timestamp, pm25, pm10, light_lux, noise_level, temp_c, humidity_perc
-       FROM ${PRIMARY_SOURCE}
-       WHERE timestamp >= NOW() - INTERVAL ? HOUR
-       ORDER BY timestamp ASC`,
-      [hours]
-    );
+       FROM ${PRIMARY_TABLE}
+       WHERE timestamp >= datetime((SELECT MAX(timestamp) FROM ${PRIMARY_TABLE}), '-' || ? || ' hours')
+       ORDER BY timestamp ASC`
+    ).all(hours);
     res.json({
       windowHours: hours,
       metrics: summarizePrimary(rows)
@@ -124,16 +108,15 @@ router.get("/primary/summary", async (req, res) => {
   }
 });
 
-router.get("/secondary/summary", async (req, res) => {
+router.get("/secondary/summary", (req, res) => {
   try {
     const hours = hoursValue(req.query.hours);
-    const [rows] = await pool.query(
+    const rows = db.prepare(
       `SELECT timestamp, outdoor_temp_c, outdoor_humidity
-       FROM ${SECONDARY_SOURCE}
-       WHERE timestamp >= NOW() - INTERVAL ? HOUR
-       ORDER BY timestamp ASC`,
-      [hours]
-    );
+       FROM ${SECONDARY_TABLE}
+       WHERE timestamp >= datetime((SELECT MAX(timestamp) FROM ${SECONDARY_TABLE}), '-' || ? || ' hours')
+       ORDER BY timestamp ASC`
+    ).all(hours);
     res.json({
       windowHours: hours,
       metrics: summarizeSecondary(rows)
@@ -143,24 +126,23 @@ router.get("/secondary/summary", async (req, res) => {
   }
 });
 
-router.get("/combined/timeseries", async (req, res) => {
+router.get("/combined/timeseries", (req, res) => {
   try {
     const hours = hoursValue(req.query.hours);
 
-    const [primaryRows] = await pool.query(
+    const primaryRows = db.prepare(
       `SELECT timestamp, pm25, pm10, temp_c, humidity_perc
-       FROM ${PRIMARY_SOURCE}
-       WHERE timestamp >= NOW() - INTERVAL ? HOUR
-       ORDER BY timestamp ASC`,
-      [hours]
-    );
-    const [secondaryRows] = await pool.query(
+       FROM ${PRIMARY_TABLE}
+       WHERE timestamp >= datetime((SELECT MAX(timestamp) FROM ${PRIMARY_TABLE}), '-' || ? || ' hours')
+       ORDER BY timestamp ASC`
+    ).all(hours);
+
+    const secondaryRows = db.prepare(
       `SELECT timestamp, outdoor_temp_c, outdoor_humidity
-       FROM ${SECONDARY_SOURCE}
-       WHERE timestamp >= NOW() - INTERVAL ? HOUR
-       ORDER BY timestamp ASC`,
-      [hours]
-    );
+       FROM ${SECONDARY_TABLE}
+       WHERE timestamp >= datetime((SELECT MAX(timestamp) FROM ${SECONDARY_TABLE}), '-' || ? || ' hours')
+       ORDER BY timestamp ASC`
+    ).all(hours);
 
     res.json({
       windowHours: hours,
@@ -172,10 +154,10 @@ router.get("/combined/timeseries", async (req, res) => {
   }
 });
 
-router.get("/analytics/daily", async (req, res) => {
+router.get("/analytics/daily", (req, res) => {
   try {
     const hours = hoursValue(req.query.hours);
-    const { rows, usedFallback } = await loadPrimaryRowsWithFallback(hours);
+    const { rows, usedFallback } = loadPrimaryRowsWithFallback(hours);
 
     if (!rows.length) {
       return res.status(404).json({ message: "No primary sensor data found in selected window." });
@@ -205,17 +187,16 @@ router.get("/analytics/daily", async (req, res) => {
   }
 });
 
-router.get("/analytics/insights", async (req, res) => {
+router.get("/analytics/insights", (req, res) => {
   try {
     const hours = hoursValue(req.query.hours);
-    const { rows: primaryRows, usedFallback } = await loadPrimaryRowsWithFallback(hours);
-    const [secondaryRows] = await pool.query(
+    const { rows: primaryRows, usedFallback } = loadPrimaryRowsWithFallback(hours);
+    const secondaryRows = db.prepare(
       `SELECT timestamp, outdoor_temp_c, outdoor_humidity
-       FROM ${SECONDARY_SOURCE}
-       WHERE timestamp >= NOW() - INTERVAL ? HOUR
-       ORDER BY timestamp ASC`,
-      [hours]
-    );
+       FROM ${SECONDARY_TABLE}
+       WHERE timestamp >= datetime((SELECT MAX(timestamp) FROM ${SECONDARY_TABLE}), '-' || ? || ' hours')
+       ORDER BY timestamp ASC`
+    ).all(hours);
 
     if (!primaryRows.length) {
       return res.status(404).json({ message: "No primary sensor data found in selected window." });

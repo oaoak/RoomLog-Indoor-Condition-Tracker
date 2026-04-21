@@ -1,63 +1,77 @@
-# RoomLog Visualization Web App (Node/Express)
+# RoomLog Visualization Web App
 
-This project is a university-style IoT web application with:
-- REST APIs for data sharing
-- multi-page dashboards for data visualization
-- direct MySQL integration for `primary_sensor_data` and `secondary_weather_data`
-- habitability analytics for a single room:
-  - Environment Stability Index
-  - Ventilation Necessity
-  - Light-to-Task Match
-  - Daily Trend Summary
+A modern, self-contained IoT web application designed to monitor indoor environmental conditions, analyze habitability, and compare indoor metrics against outdoor weather data. 
 
-## 1) Setup
+## Key Features
 
-1. Install dependencies:
-   - `npm install`
-2. Create env file:
-   - `cp .env.example .env`
-3. Update `.env` with your real MySQL username and password.
-4. (Optional) create tables using `sql/schema.sql` if not already present.
+1. **Self-Contained SQLite Database**
+   - Transformed from a remote MySQL connection to a local `better-sqlite3` instance.
+   - Built-in seed scripts parse raw sensor data dumps directly into the local environment (`data/roomlog.db`).
+2. **Cognitive UX & UI Design**
+   - **Monochrome & Orange Aesthetics**: High-contrast, sleek interface utilizing Black, White, and vibrant Orange accents.
+   - **Fitts's Law**: Navigational elements and touch targets are padded for seamless interaction.
+   - **Gestalt Principles**: Information is cleanly grouped via spacing, common regions, and distinct card layouts.
+   - **Zeigarnik Effect**: Features a "System Sensor Health" dynamic progress ring on the main dashboard to incentivize maintaining optimal data quality.
+   - **Iconography**: Driven by the crisp, minimalist **Lucide** SVG icon library instead of standard emojis.
+3. **Habitability Analytics (REST API)**
+   - Environment Stability Index
+   - Ventilation Necessity
+   - Light-to-Task Match
+   - Daily Trend Summaries (Best & Worst Hours)
 
-## 2) Run
+---
 
-```bash
-npm run dev
-```
+## 1) Setup & Installation
 
-or
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+2. **Configure Environment:**
+   Copy the example environment file:
+   ```bash
+   cp .env.example .env
+   ```
+   *Note: Because this application uses local SQLite, there are no database credentials or hosts to configure.*
+
+3. **Seed Database:**
+   Import the raw text dump files (`data_txt/`) into the SQLite datastore:
+   ```bash
+   node src/seed.js
+   ```
+
+## 2) Running the Application
 
 ```bash
 npm start
+# or for development:
+npm run dev
 ```
 
-Open website: `http://localhost:3000`
+Open your browser and navigate to: `http://localhost:3000`
 
-## 3) Website Pages
+---
 
-- `/` home page with project overview
-- `/analytics.html` analytical insights dashboard (risk, trends, alerts, comfort score)
-- `/primary.html` indoor primary sensor dashboard
-- `/secondary.html` outdoor weather dashboard
-- `/comparison.html` indoor vs outdoor comparison
-- `/api-docs.html` REST endpoint quick guide
+## 3) Dashboard Architecture
+
+- **`/` (Dashboard)**: High-level overview, Comfort Score, System Health, and quick live stats.
+- **`/analytics.html`**: Comprehensive insights dashboard (risk, trends, alerts).
+- **`/primary.html`**: Indoor primary sensor dashboard (Temp, Humidity, PM2.5, PM10, Light, Noise).
+- **`/secondary.html`**: Outdoor weather dashboard (Temp, Humidity).
+- **`/comparison.html`**: Indoor vs. Outdoor differential analysis.
+- **`/api-docs.html`**: REST endpoint quick guide and interactive response previews.
+
+---
 
 ## 4) REST API Endpoints
 
+All endpoints support an optional `?hours=X` or `?limit=Y` query parameter. Timestamp windows automatically align with the latest recorded historical data (`MAX(timestamp)`).
+
 - `GET /api/health`
-- `GET /api/primary/latest?limit=100`
-- `GET /api/secondary/latest?limit=100`
-- `GET /api/primary/summary?hours=24`
-- `GET /api/secondary/summary?hours=24`
-- `GET /api/combined/timeseries?hours=24`
-- `GET /api/analytics/daily?hours=24`
-- `GET /api/analytics/insights?hours=24`
-
-## 5) Notes
-
-- App is configured to read only:
-  - `b6410545428.primary_sensor_data`
-  - `b6410545428.secondary_weather_data`
-- If your table names differ inside those databases, set:
-  - `PRIMARY_DB`, `PRIMARY_TABLE`
-  - `SECONDARY_DB`, `SECONDARY_TABLE`
+- `GET /api/primary/latest`
+- `GET /api/secondary/latest`
+- `GET /api/primary/summary`
+- `GET /api/secondary/summary`
+- `GET /api/combined/timeseries`
+- `GET /api/analytics/daily`
+- `GET /api/analytics/insights`

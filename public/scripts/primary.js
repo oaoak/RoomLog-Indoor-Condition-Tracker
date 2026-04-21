@@ -2,12 +2,12 @@
 
 function renderStats(metrics) {
   const entries = [
-    { icon: '🌫️', label: 'Avg PM2.5', value: fmt(metrics.avgPm25), unit: 'µg/m³', cls: 'card-amber' },
-    { icon: '🌫️', label: 'Avg PM10', value: fmt(metrics.avgPm10), unit: 'µg/m³', cls: 'card-orange' },
-    { icon: '🌡️', label: 'Avg Temp', value: fmt(metrics.avgTempC), unit: '°C', cls: 'card-cyan' },
-    { icon: '💧', label: 'Avg Humidity', value: fmt(metrics.avgHumidityPerc), unit: '%', cls: 'card-blue' },
-    { icon: '🔊', label: 'Avg Noise', value: fmt(metrics.avgNoiseLevel, 0), unit: '', cls: 'card-purple' },
-    { icon: '💡', label: 'Avg Light', value: fmt(metrics.avgLightLux, 0), unit: 'lux', cls: 'card-green' }
+    { icon: '<i data-lucide="haze"></i>', label: 'Avg PM2.5', value: fmt(metrics.avgPm25), unit: 'µg/m³', cls: 'card-amber' },
+    { icon: '<i data-lucide="haze"></i>', label: 'Avg PM10', value: fmt(metrics.avgPm10), unit: 'µg/m³', cls: 'card-orange' },
+    { icon: '<i data-lucide="thermometer"></i>', label: 'Avg Temp', value: fmt(metrics.avgTempC), unit: '°C', cls: 'card-cyan' },
+    { icon: '<i data-lucide="droplet"></i>', label: 'Avg Humidity', value: fmt(metrics.avgHumidityPerc), unit: '%', cls: 'card-blue' },
+    { icon: '<i data-lucide="volume-2"></i>', label: 'Avg Noise', value: fmt(metrics.avgNoiseLevel, 0), unit: '', cls: 'card-purple' },
+    { icon: '<i data-lucide="lightbulb"></i>', label: 'Avg Light', value: fmt(metrics.avgLightLux, 0), unit: 'lux', cls: 'card-green' }
   ];
 
   document.getElementById('primaryStats').innerHTML = entries.map(e => `
@@ -17,30 +17,31 @@ function renderStats(metrics) {
       <div class="card-value">${e.value}<span class="card-unit">${e.unit}</span></div>
     </div>
   `).join('');
+  if (window.lucide) lucide.createIcons();
 }
 
 function renderHabitability(analytics) {
   const cards = [
     {
-      icon: '📈', label: 'Stability Index',
+      icon: '<i data-lucide="trending-up"></i>', label: 'Stability Index',
       value: fmt(analytics.environmentStabilityIndex),
       sub: 'out of 100',
       cls: analytics.environmentStabilityIndex >= 70 ? 'card-green' : 'card-amber'
     },
     {
-      icon: '🌬️', label: 'Ventilation',
+      icon: '<i data-lucide="wind"></i>', label: 'Ventilation',
       value: `<span class="badge ${badgeClass(analytics.ventilationNecessity.status)}">${analytics.ventilationNecessity.status}</span>`,
       sub: analytics.ventilationNecessity.reason.replace(/_/g, ' '),
       cls: 'card-blue'
     },
     {
-      icon: '💡', label: 'Light Match',
+      icon: '<i data-lucide="lightbulb"></i>', label: 'Light Match',
       value: analytics.lightToTaskMatch.task.replace(/_/g, ' '),
       sub: analytics.lightToTaskMatch.note,
       cls: 'card-purple'
     },
     {
-      icon: '📅', label: 'Best / Worst Hour',
+      icon: '<i data-lucide="calendar"></i>', label: 'Best / Worst Hour',
       value: `${analytics.dailyTrendSummary.bestHour?.hour || '—'} / ${analytics.dailyTrendSummary.worstHour?.hour || '—'}`,
       sub: `Best score: ${fmt(analytics.dailyTrendSummary.bestHour?.score)} · Worst: ${fmt(analytics.dailyTrendSummary.worstHour?.score)}`,
       cls: 'card-cyan'
@@ -55,6 +56,7 @@ function renderHabitability(analytics) {
       ${c.sub ? `<div class="card-sub">${c.sub}</div>` : ''}
     </div>
   `).join('');
+  if (window.lucide) lucide.createIcons();
 }
 
 function buildCharts(rows) {

@@ -3,36 +3,36 @@
 function renderCards(data) {
   const cards = [
     {
-      icon: '🎯', label: 'Comfort Score',
+      icon: '<i data-lucide="target"></i>', label: 'Comfort Score',
       value: Math.round(data.latestComfortScore),
       sub: `as of ${new Date(data.latestTimestamp).toLocaleTimeString()}`,
       cls: data.latestComfortScore >= 70 ? 'card-green' : data.latestComfortScore >= 40 ? 'card-amber' : 'card-rose'
     },
     {
-      icon: '🌫️', label: 'PM2.5 Risk',
+      icon: '<i data-lucide="haze"></i>', label: 'PM2.5 Risk',
       value: `<span class="badge ${badgeClass(data.latestPm25Risk)}">${data.latestPm25Risk.replace(/_/g, ' ')}</span>`,
       raw: true, cls: 'card-amber'
     },
     {
-      icon: '📈', label: 'Stability Index',
+      icon: '<i data-lucide="trending-up"></i>', label: 'Stability Index',
       value: fmt(data.environmentStabilityIndex),
       sub: 'out of 100 (higher = more stable)',
       cls: data.environmentStabilityIndex >= 70 ? 'card-cyan' : 'card-orange'
     },
     {
-      icon: '🌬️', label: 'Ventilation',
+      icon: '<i data-lucide="wind"></i>', label: 'Ventilation',
       value: `<span class="badge ${badgeClass(data.ventilationNecessity.status)}">${data.ventilationNecessity.status}</span>`,
       sub: data.ventilationNecessity.reason.replace(/_/g, ' '),
       raw: true, cls: 'card-blue'
     },
     {
-      icon: '💡', label: 'Light Match',
+      icon: '<i data-lucide="lightbulb"></i>', label: 'Light Match',
       value: data.lightToTaskMatch.task.replace(/_/g, ' '),
       sub: data.lightToTaskMatch.note,
       cls: 'card-purple'
     },
     {
-      icon: '📊', label: 'Trends',
+      icon: '<i data-lucide="bar-chart-2"></i>', label: 'Trends',
       value: `PM2.5 ${trendArrow(data.trends.pm25)}`,
       sub: `Temp ${trendArrow(data.trends.temp)} · Humidity ${trendArrow(data.trends.humidity)}`,
       raw: true, cls: 'card-cyan'
@@ -47,6 +47,7 @@ function renderCards(data) {
       ${c.sub ? `<div class="card-sub">${c.sub}</div>` : ''}
     </div>
   `).join('');
+  if (window.lucide) lucide.createIcons();
 }
 
 function renderCharts(data) {

@@ -15,18 +15,18 @@
 
   <aside class="sidebar">
     <div class="sidebar-brand">
-      <div class="brand-icon">🏠</div>
+      <div class="brand-icon"><i data-lucide="home"></i></div>
       <div>
         <h2>RoomLog</h2><span>Condition Tracker</span>
       </div>
     </div>
     <nav class="sidebar-nav">
-      <a href="/"><span class="nav-icon">📊</span> Dashboard</a>
-      <a href="/analytics.html"><span class="nav-icon">🔍</span> Insights</a>
-      <a href="/primary.html"><span class="nav-icon">🌡️</span> Indoor Sensors</a>
-      <a href="/secondary.html"><span class="nav-icon">🌤️</span> Outdoor Weather</a>
-      <a href="/comparison.html"><span class="nav-icon">⚖️</span> Comparison</a>
-      <a href="/api-docs.html"><span class="nav-icon">📡</span> API Reference</a>
+      <a href="/"><span class="nav-icon"><i data-lucide="layout-dashboard"></i></span> Dashboard</a>
+      <a href="/analytics.html"><span class="nav-icon"><i data-lucide="search"></i></span> Insights</a>
+      <a href="/primary.html"><span class="nav-icon"><i data-lucide="thermometer"></i></span> Indoor Sensors</a>
+      <a href="/secondary.html"><span class="nav-icon"><i data-lucide="cloud-sun"></i></span> Outdoor Weather</a>
+      <a href="/comparison.html"><span class="nav-icon"><i data-lucide="scale"></i></span> Comparison</a>
+      <a href="/api-docs.html"><span class="nav-icon"><i data-lucide="radio"></i></span> API Reference</a>
     </nav>
     <div class="sidebar-footer">RoomLog v1.0 &middot; IoT Project</div>
   </aside>
@@ -136,25 +136,25 @@
       <h2 class="section-title">Processed Analytics Fields</h2>
       <div class="card-grid card-grid-2">
         <div class="card card-cyan">
-          <div class="card-icon">📈</div>
+          <div class="card-icon"><i data-lucide="trending-up"></i></div>
           <h3 style="color:var(--text-primary);font-size:0.95rem;margin-bottom:6px">Environment Stability Index</h3>
           <p style="color:var(--text-secondary);font-size:0.82rem;line-height:1.5">A 0–100 score showing how much PM2.5
             and temperature fluctuate over the time window. Higher = more stable. Based on standard deviation.</p>
         </div>
         <div class="card card-green">
-          <div class="card-icon">🌬️</div>
+          <div class="card-icon"><i data-lucide="wind"></i></div>
           <h3 style="color:var(--text-primary);font-size:0.95rem;margin-bottom:6px">Ventilation Necessity</h3>
           <p style="color:var(--text-secondary);font-size:0.82rem;line-height:1.5">Rates as low / medium / high based on
             average PM2.5 and humidity. High means stagnant air likely — open a window.</p>
         </div>
         <div class="card card-amber">
-          <div class="card-icon">💡</div>
+          <div class="card-icon"><i data-lucide="lightbulb"></i></div>
           <h3 style="color:var(--text-primary);font-size:0.95rem;margin-bottom:6px">Light-to-Task Match</h3>
           <p style="color:var(--text-secondary);font-size:0.82rem;line-height:1.5">Assesses whether current lux level
             suits rest (&lt;100), screen work (100–300), reading (300–500), or detailed work (500+).</p>
         </div>
         <div class="card card-purple">
-          <div class="card-icon">📅</div>
+          <div class="card-icon"><i data-lucide="calendar"></i></div>
           <h3 style="color:var(--text-primary);font-size:0.95rem;margin-bottom:6px">Daily Trend Summary</h3>
           <p style="color:var(--text-secondary);font-size:0.82rem;line-height:1.5">Identifies the Best and Worst hours
             by scoring PM2.5, temperature comfort, humidity, and noise levels each hour.</p>
@@ -182,6 +182,8 @@
       });
     });
   </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>lucide.createIcons();</script>
 </body>
 
 </html>

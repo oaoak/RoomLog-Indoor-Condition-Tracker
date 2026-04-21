@@ -3,43 +3,47 @@
 
 /* ---------- Design Tokens ---------- */
 :root {
-  --bg-body: #06080f;
-  --bg-surface: #0d1117;
-  --bg-glass: rgba(17, 24, 39, 0.65);
-  --bg-glass-hover: rgba(17, 24, 39, 0.85);
-  --border-glass: rgba(255, 255, 255, 0.06);
-  --border-glass-hover: rgba(255, 255, 255, 0.12);
+  --bg-body: #000000;
+  --bg-surface: #0a0a0a;
+  --bg-glass: rgba(15, 15, 15, 0.65);
+  --bg-glass-hover: rgba(25, 25, 25, 0.85);
+  --border-glass: rgba(255, 255, 255, 0.1);
+  --border-glass-hover: rgba(255, 255, 255, 0.2);
 
-  --text-primary: #e2e8f0;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
+  --text-primary: #ffffff;
+  --text-secondary: #a3a3a3;
+  --text-muted: #525252;
 
-  --accent-cyan: #22d3ee;
-  --accent-blue: #3b82f6;
-  --accent-purple: #a78bfa;
-  --accent-green: #34d399;
-  --accent-amber: #fbbf24;
-  --accent-rose: #fb7185;
+  --accent-cyan: #ffffff;
+  --accent-blue: #e5e5e5;
+  --accent-purple: #a3a3a3;
+  --accent-green: #ffffff;
+  --accent-amber: #f97316;
+  /* Orange */
+  --accent-rose: #ea580c;
+  /* Darker Orange */
   --accent-orange: #f97316;
 
-  --gradient-hero: linear-gradient(135deg, #0f172a 0%, #0c0f1a 40%, #110d1f 100%);
-  --gradient-card: linear-gradient(135deg, rgba(17, 24, 39, 0.7) 0%, rgba(15, 23, 42, 0.5) 100%);
-  --gradient-accent: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+  --gradient-hero: linear-gradient(135deg, #0a0a0a 0%, #000000 40%, #171717 100%);
+  --gradient-card: linear-gradient(135deg, rgba(20, 20, 20, 0.7) 0%, rgba(10, 10, 10, 0.5) 100%);
+  --gradient-accent: linear-gradient(135deg, #fb923c, #f97316, #ea580c);
+  /* Orange gradient */
 
-  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.35);
-  --shadow-glow-cyan: 0 0 30px rgba(34, 211, 238, 0.15);
-  --shadow-glow-blue: 0 0 30px rgba(59, 130, 246, 0.15);
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.5);
+  --shadow-glow-cyan: 0 0 30px rgba(255, 255, 255, 0.1);
+  --shadow-glow-blue: 0 0 30px rgba(249, 115, 22, 0.15);
+  /* Orange glow */
 
   --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --radius-xl: 28px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
 
-  --sidebar-width: 260px;
-  --header-height: 64px;
+  --sidebar-width: 280px;
+  --header-height: 72px;
 
   --transition-fast: 0.2s ease;
-  --transition-normal: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* ---------- Reset & Base ---------- */
@@ -128,34 +132,40 @@ a:hover {
 
 .sidebar-nav {
   flex: 1;
-  padding: 14px 12px;
+  padding: 20px 16px;
+  /* Fitts's Law: larger clickable regions */
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 8px;
+  /* Proximity: distinct separation */
   overflow-y: auto;
 }
 
 .sidebar-nav a {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 11px 14px;
+  gap: 16px;
+  padding: 14px 18px;
+  /* Fitts's Law: larger target area */
   border-radius: var(--radius-sm);
   color: var(--text-secondary);
-  font-size: 0.88rem;
+  font-size: 0.95rem;
+  /* Larger font */
   font-weight: 500;
   transition: all var(--transition-fast);
   position: relative;
 }
 
 .sidebar-nav a:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.08);
+  /* Better contrast */
   color: var(--text-primary);
 }
 
 .sidebar-nav a.active {
-  background: rgba(34, 211, 238, 0.08);
-  color: var(--accent-cyan);
+  background: rgba(249, 115, 22, 0.15);
+  /* Orange highlight */
+  color: var(--accent-orange);
 }
 
 .sidebar-nav a.active::before {
@@ -164,10 +174,10 @@ a:hover {
   left: 0;
   top: 50%;
   transform: translateY(-50%);
-  width: 3px;
-  height: 24px;
-  border-radius: 0 3px 3px 0;
-  background: var(--accent-cyan);
+  width: 4px;
+  height: 28px;
+  border-radius: 0 4px 4px 0;
+  background: var(--accent-orange);
 }
 
 .sidebar-nav a .nav-icon {
@@ -272,12 +282,15 @@ a:hover {
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 9px 20px;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 24px;
+  /* Fitts's Law: larger target */
   border: none;
   border-radius: var(--radius-sm);
   font-family: 'Inter', sans-serif;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
+  /* Larger font */
   font-weight: 600;
   cursor: pointer;
   transition: all var(--transition-fast);
@@ -650,6 +663,44 @@ a:hover {
 .score-meta p {
   font-size: 0.85rem;
   color: var(--text-secondary);
+}
+
+/* ---------- Zeigarnik Progress Bar ---------- */
+.health-widget {
+  max-width: 250px;
+  margin-top: 24px;
+}
+
+.health-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.health-label {
+  color: var(--text-secondary);
+}
+
+.health-val {
+  color: var(--accent-orange);
+}
+
+.progress-track {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--gradient-accent);
+  border-radius: 10px;
+  box-shadow: var(--shadow-glow-blue);
+  transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* ---------- Feature Cards ---------- */

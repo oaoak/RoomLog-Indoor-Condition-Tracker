@@ -37,15 +37,15 @@ function summarizePrimary(rows) {
 }
 
 function summarizeSecondary(rows) {
-  const tempValues = rows.map((r) => toNumber(r.outdoor_temp_c));
-  const humidityValues = rows.map((r) => toNumber(r.outdoor_humidity));
+  const tempValues = rows.map((r) => toNumber(r.outdoor_temp_c)).filter(v => v !== 0);
+  const humidityValues = rows.map((r) => toNumber(r.outdoor_humidity)).filter(v => v !== 0);
 
   return {
     sampleSize: rows.length,
     avgOutdoorTempC: Number(average(tempValues).toFixed(2)),
     avgOutdoorHumidity: Number(average(humidityValues).toFixed(2)),
-    maxOutdoorTempC: Number(Math.max(...tempValues, 0).toFixed(2)),
-    minOutdoorTempC: Number(Math.min(...tempValues, 0).toFixed(2))
+    maxOutdoorTempC: tempValues.length ? Number(Math.max(...tempValues).toFixed(2)) : 0,
+    minOutdoorTempC: tempValues.length ? Number(Math.min(...tempValues).toFixed(2)) : 0
   };
 }
 
