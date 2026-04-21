@@ -1,36 +1,66 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Analytical Insights Dashboard</title>
+  <title>Insights — RoomLog</title>
+  <meta name="description" content="Analytical insights dashboard for room environment monitoring.">
   <link rel="stylesheet" href="/styles.css">
-  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+  <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
 </head>
+
 <body>
-  <header>
-    <h1>RoomLog Analytical Insights</h1>
-    <nav>
-      <a href="/">Home</a>
-      <a href="/analytics.html">Insights</a>
-      <a href="/primary.html">Primary Sensors</a>
-      <a href="/secondary.html">Secondary Weather</a>
-      <a href="/comparison.html">Comparison</a>
-      <a href="/api-docs.html">REST API Guide</a>
-    </nav>
-  </header>
+  <button class="sidebar-toggle" aria-label="Menu">☰</button>
+  <div class="sidebar-overlay"></div>
 
-  <main>
-    <div class="controls">
-      <label for="hours">Hours:</label>
-      <input id="hours" type="number" min="1" max="720" value="48">
-      <button id="refreshBtn">Refresh Insights</button>
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">🏠</div>
+      <div>
+        <h2>RoomLog</h2><span>Condition Tracker</span>
+      </div>
     </div>
-    <div id="insightCards" class="card-grid"></div>
-    <div id="alertsChart" class="chart"></div>
-    <div id="gapsChart" class="chart"></div>
-  </main>
+    <nav class="sidebar-nav">
+      <a href="/"><span class="nav-icon">📊</span> Dashboard</a>
+      <a href="/analytics.html"><span class="nav-icon">🔍</span> Insights</a>
+      <a href="/primary.html"><span class="nav-icon">🌡️</span> Indoor Sensors</a>
+      <a href="/secondary.html"><span class="nav-icon">🌤️</span> Outdoor Weather</a>
+      <a href="/comparison.html"><span class="nav-icon">⚖️</span> Comparison</a>
+      <a href="/api-docs.html"><span class="nav-icon">📡</span> API Reference</a>
+    </nav>
+    <div class="sidebar-footer">RoomLog v1.0 &middot; IoT Project</div>
+  </aside>
 
+  <div class="main-content">
+    <div class="page-header">
+      <h1>Analytical Insights</h1>
+      <p>Comfort score, risk levels, trends, alerts, and indoor-outdoor comparison.</p>
+    </div>
+
+    <div class="page-body">
+      <div class="controls">
+        <label for="hours">Time window:</label>
+        <input id="hours" type="number" min="1" max="720" value="48">
+        <button class="btn btn-primary" id="refreshBtn">⟳ Refresh</button>
+      </div>
+
+      <div id="insightCards" class="card-grid"></div>
+
+      <div class="chart-container">
+        <div class="chart-title">📊 Alert Frequency</div>
+        <div id="alertsChart" class="chart-area"></div>
+      </div>
+
+      <div class="chart-container">
+        <div class="chart-title">🔄 Indoor vs Outdoor Gaps</div>
+        <div id="gapsChart" class="chart-area"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/scripts/shared.js"></script>
   <script src="/scripts/analytics.js"></script>
 </body>
+
 </html>

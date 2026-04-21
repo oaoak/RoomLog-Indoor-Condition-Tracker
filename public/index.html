@@ -1,56 +1,160 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RoomLog Data Sharing & Visualization</title>
+  <title>RoomLog — Indoor Condition Tracker</title>
+  <meta name="description"
+    content="Monitor air quality, lighting, noise, and temperature/humidity of your room in real-time.">
   <link rel="stylesheet" href="/styles.css">
 </head>
+
 <body>
-  <header>
-    <h1>RoomLog Smart Environment Dashboard</h1>
-    <nav>
-      <a href="/">Home</a>
-      <a href="/analytics.html">Insights</a>
-      <a href="/primary.html">Primary Sensors</a>
-      <a href="/secondary.html">Secondary Weather</a>
-      <a href="/comparison.html">Comparison</a>
-      <a href="/api-docs.html">REST API Guide</a>
-    </nav>
-  </header>
+  <button class="sidebar-toggle" aria-label="Menu">☰</button>
+  <div class="sidebar-overlay"></div>
 
-  <main>
-    <div class="card-grid">
-      <section class="card">
-        <h3>Analytical Insights</h3>
-        <p>See comfort score, risk level, trends, alerts, and indoor-outdoor average gaps.</p>
-        <a href="/analytics.html">Open page</a>
-      </section>
-
-      <section class="card">
-        <h3>Primary Sensor Analytics</h3>
-        <p>Track PM2.5, PM10, light, noise, temperature, and humidity for room habitability.</p>
-        <a href="/primary.html">Open page</a>
-      </section>
-
-      <section class="card">
-        <h3>Secondary Weather Analytics</h3>
-        <p>Compare indoor conditions with outdoor weather to identify ventilation opportunities.</p>
-        <a href="/secondary.html">Open page</a>
-      </section>
-
-      <section class="card">
-        <h3>Indoor vs Outdoor Comparison</h3>
-        <p>Compare indoor and outdoor conditions to discover environment gaps.</p>
-        <a href="/comparison.html">Open page</a>
-      </section>
-
-      <section class="card">
-        <h3>Data Sharing (REST API)</h3>
-        <p>Use JSON APIs for personal tracking, system integration, and student project demos.</p>
-        <a href="/api-docs.html">Open API guide</a>
-      </section>
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">🏠</div>
+      <div>
+        <h2>RoomLog</h2>
+        <span>Condition Tracker</span>
+      </div>
     </div>
-  </main>
+    <nav class="sidebar-nav">
+      <a href="/"><span class="nav-icon">📊</span> Dashboard</a>
+      <a href="/analytics.html"><span class="nav-icon">🔍</span> Insights</a>
+      <a href="/primary.html"><span class="nav-icon">🌡️</span> Indoor Sensors</a>
+      <a href="/secondary.html"><span class="nav-icon">🌤️</span> Outdoor Weather</a>
+      <a href="/comparison.html"><span class="nav-icon">⚖️</span> Comparison</a>
+      <a href="/api-docs.html"><span class="nav-icon">📡</span> API Reference</a>
+    </nav>
+    <div class="sidebar-footer">RoomLog v1.0 &middot; IoT Project</div>
+  </aside>
+
+  <div class="main-content">
+    <!-- Hero -->
+    <section class="hero">
+      <svg width="0" height="0" aria-hidden="true">
+        <defs>
+          <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#22d3ee" />
+            <stop offset="100%" stop-color="#3b82f6" />
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <h1>Smart <span class="gradient-text">Environment</span> Dashboard</h1>
+      <p>Monitor air quality, lighting, noise, and climate conditions for your room — all in one place.</p>
+
+      <div class="hero-score">
+        <div class="score-ring">
+          <svg viewBox="0 0 36 36">
+            <circle class="ring-bg" cx="18" cy="18" r="15.5" />
+            <circle class="ring-fill" id="heroRing" cx="18" cy="18" r="15.5" stroke-dasharray="97.4"
+              stroke-dashoffset="97.4" />
+          </svg>
+          <div class="score-num" id="heroScore">—</div>
+        </div>
+        <div class="score-meta">
+          <h3>Comfort Score</h3>
+          <p id="heroRisk">Loading…</p>
+        </div>
+        <span class="pulse-dot" style="margin-left:12px" title="Live"></span>
+      </div>
+    </section>
+
+    <!-- Quick status -->
+    <div class="page-body">
+      <h2 class="section-title">Live Snapshot</h2>
+      <div id="liveCards" class="card-grid">
+        <div class="card skeleton skeleton-card"></div>
+        <div class="card skeleton skeleton-card"></div>
+        <div class="card skeleton skeleton-card"></div>
+        <div class="card skeleton skeleton-card"></div>
+      </div>
+
+      <h2 class="section-title">Explore</h2>
+      <div class="card-grid card-grid-3">
+        <div class="card feature-card card-cyan">
+          <div class="card-icon">🔍</div>
+          <h3>Analytical Insights</h3>
+          <p>See comfort score, risk level, trends, alerts, and indoor-outdoor gaps at a glance.</p>
+          <a href="/analytics.html" class="card-link">Open Insights →</a>
+        </div>
+        <div class="card feature-card card-green">
+          <div class="card-icon">🌡️</div>
+          <h3>Indoor Sensors</h3>
+          <p>Track PM2.5, PM10, light, noise, temperature, and humidity for room habitability.</p>
+          <a href="/primary.html" class="card-link">View Sensors →</a>
+        </div>
+        <div class="card feature-card card-purple">
+          <div class="card-icon">🌤️</div>
+          <h3>Outdoor Weather</h3>
+          <p>Compare indoor conditions with outdoor weather to find ventilation opportunities.</p>
+          <a href="/secondary.html" class="card-link">View Weather →</a>
+        </div>
+        <div class="card feature-card card-amber">
+          <div class="card-icon">⚖️</div>
+          <h3>Indoor vs Outdoor</h3>
+          <p>Discover environment gaps between your room and the outside world.</p>
+          <a href="/comparison.html" class="card-link">Compare →</a>
+        </div>
+        <div class="card feature-card card-blue">
+          <div class="card-icon">📡</div>
+          <h3>REST API</h3>
+          <p>Use JSON APIs for personal tracking, system integration, and project demos.</p>
+          <a href="/api-docs.html" class="card-link">API Docs →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/scripts/shared.js"></script>
+  <script>
+    (async function () {
+      try {
+        const data = await fetchJson('/api/analytics/insights?hours=24');
+        // Comfort score ring
+        const score = Number(data.latestComfortScore) || 0;
+        const ring = document.getElementById('heroRing');
+        const circumference = 97.4;
+        ring.setAttribute('stroke-dashoffset', circumference - (circumference * score / 100));
+        document.getElementById('heroScore').textContent = Math.round(score);
+        document.getElementById('heroRisk').textContent =
+          `PM2.5 ${data.latestPm25Risk.replace(/_/g, ' ')} · Ventilation ${data.ventilationNecessity.status}`;
+
+        // Live cards
+        const cards = [
+          { icon: '🌡️', label: 'Temperature', value: fmt(data.comparison.avgIndoorTempC), unit: '°C', cls: 'card-cyan' },
+          { icon: '💧', label: 'Humidity', value: fmt(data.comparison.avgIndoorHumidity), unit: '%', cls: 'card-blue' },
+          {
+            icon: '🌫️', label: 'PM2.5 Level', value: fmt(data.dailyTrendSummary?.bestHour ? data.comparison.avgIndoorTempC : 0), unit: '', cls: 'card-amber',
+            badge: data.latestPm25Risk
+          },
+          { icon: '💡', label: 'Light Match', value: data.lightToTaskMatch.task.replace(/_/g, ' '), unit: '', cls: 'card-green' }
+        ];
+        // recalc PM2.5 from latest insights
+        const latestRows = await fetchJson('/api/primary/latest?limit=1');
+        if (latestRows && latestRows.length) {
+          cards[2].value = fmt(latestRows[0].pm25);
+          cards[2].unit = 'µg/m³';
+        }
+        document.getElementById('liveCards').innerHTML = cards.map(c => `
+          <div class="card ${c.cls}">
+            <div class="card-icon">${c.icon}</div>
+            <div class="card-label">${c.label}</div>
+            <div class="card-value">${c.value}<span class="card-unit">${c.unit}</span></div>
+            ${c.badge ? `<div class="card-sub"><span class="badge ${badgeClass(c.badge)}">${c.badge.replace(/_/g, ' ')}</span></div>` : ''}
+          </div>
+        `).join('');
+      } catch (e) {
+        document.getElementById('liveCards').innerHTML =
+          '<div class="card"><div class="card-label">Status</div><div class="card-value text-sm">Could not load live data</div><div class="card-sub">' + e.message + '</div></div>';
+      }
+    })();
+  </script>
 </body>
+
 </html>

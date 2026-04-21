@@ -1,44 +1,187 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>REST API Guide</title>
+  <title>API Reference — RoomLog</title>
+  <meta name="description" content="REST API documentation with live endpoint testing for RoomLog IoT data.">
   <link rel="stylesheet" href="/styles.css">
 </head>
+
 <body>
-  <header>
-    <h1>REST API Guide</h1>
-    <nav>
-      <a href="/">Home</a>
-      <a href="/analytics.html">Insights</a>
-      <a href="/primary.html">Primary Sensors</a>
-      <a href="/secondary.html">Secondary Weather</a>
-      <a href="/comparison.html">Comparison</a>
-      <a href="/api-docs.html">REST API Guide</a>
+  <button class="sidebar-toggle" aria-label="Menu">☰</button>
+  <div class="sidebar-overlay"></div>
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">🏠</div>
+      <div>
+        <h2>RoomLog</h2><span>Condition Tracker</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="/"><span class="nav-icon">📊</span> Dashboard</a>
+      <a href="/analytics.html"><span class="nav-icon">🔍</span> Insights</a>
+      <a href="/primary.html"><span class="nav-icon">🌡️</span> Indoor Sensors</a>
+      <a href="/secondary.html"><span class="nav-icon">🌤️</span> Outdoor Weather</a>
+      <a href="/comparison.html"><span class="nav-icon">⚖️</span> Comparison</a>
+      <a href="/api-docs.html"><span class="nav-icon">📡</span> API Reference</a>
     </nav>
-  </header>
+    <div class="sidebar-footer">RoomLog v1.0 &middot; IoT Project</div>
+  </aside>
 
-  <main>
-    <section class="card">
-      <h3>Endpoints</h3>
-      <p><code>GET /api/health</code></p>
-      <p><code>GET /api/primary/latest?limit=100</code></p>
-      <p><code>GET /api/secondary/latest?limit=100</code></p>
-      <p><code>GET /api/primary/summary?hours=24</code></p>
-      <p><code>GET /api/secondary/summary?hours=24</code></p>
-      <p><code>GET /api/combined/timeseries?hours=24</code></p>
-      <p><code>GET /api/analytics/daily?hours=24</code></p>
-      <p><code>GET /api/analytics/insights?hours=24</code></p>
-    </section>
+  <div class="main-content">
+    <div class="page-header">
+      <h1>REST API Reference</h1>
+      <p>All available endpoints for data sharing and integration. Click "Try it" to test live.</p>
+    </div>
 
-    <section class="card">
-      <h3>Analytics Output (Project Proposal)</h3>
-      <p><strong>Environment Stability Index:</strong> Variation score for PM2.5 and temperature.</p>
-      <p><strong>Ventilation Necessity:</strong> Prompt from dust and humidity trend.</p>
-      <p><strong>Light-to-Task Match:</strong> Lux-based task suitability assessment.</p>
-      <p><strong>Daily Trend Summary:</strong> Best and worst room-condition hours.</p>
-    </section>
-  </main>
+    <div class="page-body">
+
+      <h2 class="section-title">Data Endpoints</h2>
+      <div class="card-grid card-grid-2" id="dataEndpoints">
+
+        <div class="card endpoint-card">
+          <div class="endpoint-row">
+            <span class="method-badge">GET</span>
+            <span class="endpoint-url">/api/health</span>
+          </div>
+          <p class="endpoint-desc">Check server and database connectivity status.</p>
+          <button class="btn btn-ghost try-btn" data-url="/api/health">▶ Try it</button>
+          <pre class="response-preview"></pre>
+        </div>
+
+        <div class="card endpoint-card">
+          <div class="endpoint-row">
+            <span class="method-badge">GET</span>
+            <span class="endpoint-url">/api/primary/latest?limit=10</span>
+          </div>
+          <p class="endpoint-desc">Get the latest indoor sensor readings (PM2.5, PM10, temp, humidity, noise, light).
+          </p>
+          <button class="btn btn-ghost try-btn" data-url="/api/primary/latest?limit=10">▶ Try it</button>
+          <pre class="response-preview"></pre>
+        </div>
+
+        <div class="card endpoint-card">
+          <div class="endpoint-row">
+            <span class="method-badge">GET</span>
+            <span class="endpoint-url">/api/secondary/latest?limit=10</span>
+          </div>
+          <p class="endpoint-desc">Get the latest outdoor weather readings (temperature, humidity, sunrise/sunset).</p>
+          <button class="btn btn-ghost try-btn" data-url="/api/secondary/latest?limit=10">▶ Try it</button>
+          <pre class="response-preview"></pre>
+        </div>
+
+        <div class="card endpoint-card">
+          <div class="endpoint-row">
+            <span class="method-badge">GET</span>
+            <span class="endpoint-url">/api/primary/summary?hours=24</span>
+          </div>
+          <p class="endpoint-desc">Aggregated statistics (averages, max values) for indoor sensors over the specified
+            window.</p>
+          <button class="btn btn-ghost try-btn" data-url="/api/primary/summary?hours=24">▶ Try it</button>
+          <pre class="response-preview"></pre>
+        </div>
+
+        <div class="card endpoint-card">
+          <div class="endpoint-row">
+            <span class="method-badge">GET</span>
+            <span class="endpoint-url">/api/secondary/summary?hours=24</span>
+          </div>
+          <p class="endpoint-desc">Aggregated outdoor weather statistics over the specified window.</p>
+          <button class="btn btn-ghost try-btn" data-url="/api/secondary/summary?hours=24">▶ Try it</button>
+          <pre class="response-preview"></pre>
+        </div>
+
+        <div class="card endpoint-card">
+          <div class="endpoint-row">
+            <span class="method-badge">GET</span>
+            <span class="endpoint-url">/api/combined/timeseries?hours=24</span>
+          </div>
+          <p class="endpoint-desc">Time-series data for both indoor and outdoor sensors for comparison charting.</p>
+          <button class="btn btn-ghost try-btn" data-url="/api/combined/timeseries?hours=24">▶ Try it</button>
+          <pre class="response-preview"></pre>
+        </div>
+
+      </div>
+
+      <h2 class="section-title">Analytics Endpoints</h2>
+      <div class="card-grid card-grid-2" id="analyticsEndpoints">
+
+        <div class="card endpoint-card">
+          <div class="endpoint-row">
+            <span class="method-badge">GET</span>
+            <span class="endpoint-url">/api/analytics/daily?hours=24</span>
+          </div>
+          <p class="endpoint-desc">Environment Stability Index, Ventilation Necessity, Light-to-Task Match, and Daily
+            Trend Summary (best/worst hours).</p>
+          <button class="btn btn-ghost try-btn" data-url="/api/analytics/daily?hours=24">▶ Try it</button>
+          <pre class="response-preview"></pre>
+        </div>
+
+        <div class="card endpoint-card">
+          <div class="endpoint-row">
+            <span class="method-badge">GET</span>
+            <span class="endpoint-url">/api/analytics/insights?hours=24</span>
+          </div>
+          <p class="endpoint-desc">Full insight payload: comfort score, PM2.5 risk, trends, alert counts, and
+            indoor-outdoor comparison averages.</p>
+          <button class="btn btn-ghost try-btn" data-url="/api/analytics/insights?hours=24">▶ Try it</button>
+          <pre class="response-preview"></pre>
+        </div>
+
+      </div>
+
+      <h2 class="section-title">Processed Analytics Fields</h2>
+      <div class="card-grid card-grid-2">
+        <div class="card card-cyan">
+          <div class="card-icon">📈</div>
+          <h3 style="color:var(--text-primary);font-size:0.95rem;margin-bottom:6px">Environment Stability Index</h3>
+          <p style="color:var(--text-secondary);font-size:0.82rem;line-height:1.5">A 0–100 score showing how much PM2.5
+            and temperature fluctuate over the time window. Higher = more stable. Based on standard deviation.</p>
+        </div>
+        <div class="card card-green">
+          <div class="card-icon">🌬️</div>
+          <h3 style="color:var(--text-primary);font-size:0.95rem;margin-bottom:6px">Ventilation Necessity</h3>
+          <p style="color:var(--text-secondary);font-size:0.82rem;line-height:1.5">Rates as low / medium / high based on
+            average PM2.5 and humidity. High means stagnant air likely — open a window.</p>
+        </div>
+        <div class="card card-amber">
+          <div class="card-icon">💡</div>
+          <h3 style="color:var(--text-primary);font-size:0.95rem;margin-bottom:6px">Light-to-Task Match</h3>
+          <p style="color:var(--text-secondary);font-size:0.82rem;line-height:1.5">Assesses whether current lux level
+            suits rest (&lt;100), screen work (100–300), reading (300–500), or detailed work (500+).</p>
+        </div>
+        <div class="card card-purple">
+          <div class="card-icon">📅</div>
+          <h3 style="color:var(--text-primary);font-size:0.95rem;margin-bottom:6px">Daily Trend Summary</h3>
+          <p style="color:var(--text-secondary);font-size:0.82rem;line-height:1.5">Identifies the Best and Worst hours
+            by scoring PM2.5, temperature comfort, humidity, and noise levels each hour.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="/scripts/shared.js"></script>
+  <script>
+    document.querySelectorAll('.try-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const url = btn.getAttribute('data-url');
+        const preview = btn.nextElementSibling;
+        preview.classList.add('show');
+        preview.textContent = 'Loading…';
+        try {
+          const data = await fetchJson(url);
+          preview.textContent = JSON.stringify(data, null, 2);
+        } catch (e) {
+          preview.textContent = 'Error: ' + e.message;
+          preview.style.color = 'var(--accent-rose)';
+        }
+      });
+    });
+  </script>
 </body>
+
 </html>

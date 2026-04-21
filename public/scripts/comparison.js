@@ -1,72 +1,72 @@
-async function fetchJson(url) {
-  const response = await fetch(url);
-  let payload = null;
-  try {
-    payload = await response.json();
-  } catch (error) {
-    payload = null;
-  }
-  if (!response.ok) {
-    throw new Error(payload?.message || `Request failed: ${response.status}`);
-  }
-  return payload;
-}
-
-function drawCharts(payload) {
-  const primary = payload.primary || [];
-  const secondary = payload.secondary || [];
-
-  Plotly.newPlot("tempCompareChart", [
-    {
-      x: primary.map((r) => r.timestamp),
-      y: primary.map((r) => r.temp_c),
-      type: "scatter",
-      mode: "lines",
-      name: "Indoor Temp (C)"
-    },
-    {
-      x: secondary.map((r) => r.timestamp),
-      y: secondary.map((r) => r.outdoor_temp_c),
-      type: "scatter",
-      mode: "lines",
-      name: "Outdoor Temp (C)"
-    }
-  ], {
-    title: "Indoor vs Outdoor Temperature",
-    xaxis: { title: "Timestamp" },
-    yaxis: { title: "Temperature (C)" }
-  }, { responsive: true });
-
-  Plotly.newPlot("humidityCompareChart", [
-    {
-      x: primary.map((r) => r.timestamp),
-      y: primary.map((r) => r.humidity_perc),
-      type: "scatter",
-      mode: "lines",
-      name: "Indoor Humidity (%)"
-    },
-    {
-      x: secondary.map((r) => r.timestamp),
-      y: secondary.map((r) => r.outdoor_humidity),
-      type: "scatter",
-      mode: "lines",
-      name: "Outdoor Humidity (%)"
-    }
-  ], {
-    title: "Indoor vs Outdoor Humidity",
-    xaxis: { title: "Timestamp" },
-    yaxis: { title: "Humidity (%)" }
-  }, { responsive: true });
-}
+/* comparison.js — Indoor vs Outdoor Comparison */
 
 async function loadComparison() {
-  const hours = Number(document.getElementById("hours").value || 48);
-  const data = await fetchJson(`/api/combined/timeseries?hours=${hours}`);
-  drawCharts(data);
+  const hours = Number(document.getElementById('hours').value || 48);
+  const gapContainer = document.getElementById('gapCards');
+  if (gapContainer) gapContainer.innerHTML = skeletonCards(4);
+
+  const [timeseries, insights] = await Promise.all([
+    fetchJson(`/api/combined/timeseries?hours=${hours}`),
+    fetchJson(`/api/analytics/insights?hours=${hours}`).catch(() => null)
+  ]);
+
+  // Gap cards
+  if (gapContainer && insights) {
+    const gap = insights.comparison;
+    const gapCards = [
+      { icon: '🌡️', label: 'Indoor Avg Temp', value: fmt(gap.avgIndoorTempC), unit: '°C', cls: 'card-cyan' },
+      { icon: '🌡️', label: 'Outdoor Avg Temp', value: gap.avgOutdoorTempC !== null ? fmt(gap.avgOutdoorTempC) : '—', unit: '°C', cls: 'card-blue' },
+      { icon: '🔄', label: 'Temp Gap', value: gap.avgTempGapC !== null ? fmt(gap.avgTempGapC) : '—', unit: '°C', cls: gap.avgTempGapC > 2 ? 'card-amber' : 'card-green' },
+      { icon: '🔄', label: 'Humidity Gap', value: gap.avgHumidityGap !== null ? fmt(gap.avgHumidityGap) : '—', unit: '%', cls: gap.avgHumidityGap > 10 ? 'card-amber' : 'card-green' }
+    ];
+    gapContainer.innerHTML = gapCards.map(c => `
+      <div class="card ${c.cls}">
+        <div class="card-icon">${c.icon}</div>
+        <div class="card-label">${c.label}</div>
+        <div class="card-value">${c.value}<span class="card-unit">${c.unit}</span></div>
+      </div>
+    `).join('');
+  }
+
+  // Charts
+  const primary = timeseries.primary || [];
+  const secondary = timeseries.secondary || [];
+
+  Plotly.newPlot('tempCompareChart', [
+    {
+      x: primary.map(r => r.timestamp), y: primary.map(r => r.temp_c),
+      type: 'scatter', mode: 'lines', name: 'Indoor Temp',
+      line: { color: COLORS.cyan, width: 2 }
+    },
+    {
+      x: secondary.map(r => r.timestamp), y: secondary.map(r => r.outdoor_temp_c),
+      type: 'scatter', mode: 'lines', name: 'Outdoor Temp',
+      line: { color: COLORS.amber, width: 2 }
+    }
+  ], darkLayout({
+    xaxis: { title: 'Timestamp' },
+    yaxis: { title: 'Temperature (°C)' }
+  }), PLOT_CONFIG);
+
+  Plotly.newPlot('humidityCompareChart', [
+    {
+      x: primary.map(r => r.timestamp), y: primary.map(r => r.humidity_perc),
+      type: 'scatter', mode: 'lines', name: 'Indoor Humidity',
+      line: { color: COLORS.blue, width: 2 }
+    },
+    {
+      x: secondary.map(r => r.timestamp), y: secondary.map(r => r.outdoor_humidity),
+      type: 'scatter', mode: 'lines', name: 'Outdoor Humidity',
+      line: { color: COLORS.purple, width: 2 }
+    }
+  ], darkLayout({
+    xaxis: { title: 'Timestamp' },
+    yaxis: { title: 'Humidity (%)' }
+  }), PLOT_CONFIG);
 }
 
-document.getElementById("refreshBtn").addEventListener("click", () => {
-  loadComparison().catch((error) => alert(error.message));
+document.getElementById('refreshBtn').addEventListener('click', () => {
+  loadComparison().catch(e => console.error(e));
 });
 
-loadComparison().catch((error) => alert(error.message));
+loadComparison().catch(e => console.error(e));
